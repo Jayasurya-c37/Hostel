@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap');
+@import 'tailwindcss';
+
+@custom-variant desktop-compact (@media (min-width: 64rem) and (max-height: 55rem));
+@custom-variant desktop-short (@media (min-width: 64rem) and (max-height: 42.5rem));
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-tealbrand: #0f5c50;
+  --color-ink: #142b28;
+  --color-muted: #526663;
+  --color-line: #dce7e4;
+  --color-mint: #e7f5ef;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
